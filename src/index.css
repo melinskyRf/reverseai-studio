@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 210 20% 85%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 210 20% 85%;
+
+    --popover: 220 18% 11%;
+    --popover-foreground: 210 20% 85%;
+
+    --primary: 142 70% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 12% 50%;
+
+    --accent: 200 90% 55%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 220 20% 8%;
+
+    --asm-green: 142 70% 55%;
+    --asm-cyan: 185 80% 55%;
+    --asm-yellow: 50 100% 60%;
+    --asm-magenta: 300 70% 65%;
+    --asm-red: 0 80% 60%;
+    --asm-orange: 25 90% 55%;
+    --asm-blue: 210 90% 60%;
+    --asm-comment: 215 12% 42%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 142 70% 50%;
+
+    --radius: 0.5rem;
+
+    --surface-raised: 220 17% 10%;
+    --surface-overlay: 220 18% 13%;
+
+    --sidebar-background: 220 18% 9%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 142 70% 50%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 142 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.3), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 16px 0 hsl(142 70% 50% / 0.06), 0 2px 4px -1px hsl(0 0% 0% / 0.3);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px hsl(142 70% 50% / 0.1), 0 0 40px hsl(142 70% 50% / 0.05);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(220 14% 18% / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(220 14% 18% / 0.6) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.03) 2px,
+      hsl(0 0% 0% / 0.03) 4px
+    );
+  }
+
+  .text-asm-green { color: hsl(var(--asm-green)); }
+  .text-asm-cyan { color: hsl(var(--asm-cyan)); }
+  .text-asm-yellow { color: hsl(var(--asm-yellow)); }
+  .text-asm-magenta { color: hsl(var(--asm-magenta)); }
+  .text-asm-red { color: hsl(var(--asm-red)); }
+  .text-asm-orange { color: hsl(var(--asm-orange)); }
+  .text-asm-blue { color: hsl(var(--asm-blue)); }
+  .text-asm-comment { color: hsl(var(--asm-comment)); }
+
+  .bg-asm-green { background-color: hsl(var(--asm-green)); }
+  .bg-asm-highlight { background-color: hsl(var(--asm-green) / 0.08); }
+}
